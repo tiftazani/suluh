@@ -1,7 +1,11 @@
-"""Menulis unduhan.json dari GitHub Releases: versi, ukuran, jumlah unduhan APK, dan jumlah total per hari."""
+"""Menulis unduhan.json dari GitHub Releases: versi, ukuran, jumlah unduhan APK, dan jumlah total per hari.
+
+Tombol unduh di semua halaman ikut diarahkan ke APK rilis terbaru, karena nama berkasnya memuat versi.
+"""
 import datetime
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
@@ -25,3 +29,6 @@ for r in json.load(urllib.request.urlopen(minta)):
 if rilis:
     harian[datetime.date.today().isoformat()] = sum(r["unduhan"] for r in rilis)
 berkas.write_text(json.dumps({"rilis": rilis, "harian": harian}, indent=1) + "\n")
+if rilis:
+    for halaman in Path().glob("**/index.html"):
+        halaman.write_text(re.sub(r'(?<=href=")https://github\.com/[^"]+\.apk', rilis[0]["berkas"], halaman.read_text()))
