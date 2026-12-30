@@ -1,7 +1,7 @@
 name: Hitungan unduhan
 on:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "7,37 * * * *"
   release:
     types: [published, edited]
   workflow_dispatch:
