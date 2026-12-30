@@ -3,7 +3,7 @@
   {
    "versi": "0.9.3",
    "tanggal": "2026-12-30T10:53:09Z",
-   "berkas": "https://github.com/tiftazani/suluh/releases/download/v0.9.3/suluh.apk",
+   "berkas": "https://github.com/tiftazani/suluh/releases/download/v0.9.3/Suluh-v0.9.3.apk",
    "ukuran": 42410159,
    "unduhan": 0
   },
@@ -12,7 +12,7 @@
    "tanggal": "2026-12-30T10:31:40Z",
    "berkas": "https://github.com/tiftazani/suluh/releases/download/v0.9.2/suluh.apk",
    "ukuran": 42407783,
-   "unduhan": 3
+   "unduhan": 4
   },
   {
    "versi": "0.9.1",
@@ -23,6 +23,6 @@
   }
  ],
  "harian": {
-  "2026-12-30": 28
+  "2026-12-30": 29
  }
 }
