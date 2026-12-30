@@ -1,115 +1,55 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" dir="ltr" data-tema="emerald-dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Suluh: Al-Quran dan Shalat</title>
-<meta name="description" content="Aplikasi Android untuk Al-Quran, jadwal shalat, kiblat, dzikir, doa, dan catatan ibadah. Tanpa iklan.">
-<meta name="theme-color" content="#06120f">
-<meta property="og:title" content="Suluh: Al-Quran dan Shalat">
-<meta property="og:description" content="Al-Quran, jadwal shalat, kiblat, dzikir, doa, dan catatan ibadah. Tanpa iklan.">
-<meta property="og:image" content="https://tiftazani.github.io/suluh/ikon.png">
-<link rel="icon" href="ikon.png">
-<link rel="preload" href="plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face { font-family: Jakarta; src: url(plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { color-scheme: dark; --ground: #06120f; --ink: #f3f8f6; --soft: #a9bab4; --line: #ffffff1f; --green: #34d399; --gold: #f0b340; }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; color: var(--ink); font: 400 17px/1.6 Jakarta, system-ui, sans-serif;
-  background: radial-gradient(60rem 40rem at 0 0, #0c3a2c, transparent 70%), radial-gradient(40rem 34rem at 100% 26rem, #2a210c, transparent 70%), var(--ground); background-repeat: no-repeat; }
-main { max-width: 68rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
-#en, :root:has(#en:target) #id { display: none; }
-#en:target { display: block; }
-a { color: var(--green); text-underline-offset: .2em; }
-a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-header, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
-header { justify-content: space-between; }
-.logo { display: flex; align-items: center; gap: .75rem; font-weight: 700; font-size: 1.25rem; }
-.logo img { width: 44px; height: 44px; border-radius: 12px; }
-header a, footer a { padding: .7rem 0; }
-h1, h2 { text-wrap: balance; margin: 0; }
-h1 { font-weight: 700; font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.12; letter-spacing: -.025em; }
-h2 { font-weight: 600; font-size: 1.5rem; line-height: 1.3; letter-spacing: -.01em; }
-p { margin: 0; color: var(--soft); max-width: 38rem; }
-.hero { display: grid; gap: 1.25rem; padding: clamp(2.5rem, 8vw, 5.5rem) 0 clamp(2rem, 5vw, 3.5rem); }
-.hero h1 { max-width: 17ch; }
-.hero p { font-size: 1.125rem; }
-.screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
-.screens img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); }
-.parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem 1.25rem; padding: clamp(2.5rem, 7vw, 4.5rem) 0; }
-.parts h2 { font-size: 1.125rem; margin-bottom: .5rem; }
-.parts ul { margin: 0; padding: 0; list-style: none; color: var(--soft); }
-.parts li { padding: .2rem 0; }
-.data { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 2fr; gap: 1rem 2.5rem; padding: clamp(2rem, 6vw, 3.5rem) 0; }
-.data div { display: grid; gap: .9rem; }
-footer { border-top: 1px solid var(--line); padding-top: 1rem; }
-@media (max-width: 52rem) {
-  .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.25rem; padding: 0 1.25rem .75rem; }
-  .screens li { flex: 0 0 min(62vw, 15rem); scroll-snap-align: center; }
-  .parts { grid-template-columns: repeat(2, 1fr); }
-  .data { grid-template-columns: 1fr; }
-}
-@media (max-width: 26rem) { .parts { grid-template-columns: 1fr; } }
-</style>
+<meta name="description" content="Suluh menyatukan Al-Quran, hadits, jadwal shalat, kiblat, doa, dan pelajaran Islam dalam satu aplikasi. Sebagian besar isinya tetap bisa dibuka tanpa internet.">
+<meta name="theme-color" content="#060b09">
+<link rel="canonical" href="https://tiftazani.github.io/suluh/">
+<link rel="alternate" hreflang="id" href="https://tiftazani.github.io/suluh/"><link rel="alternate" hreflang="en" href="https://tiftazani.github.io/suluh/en/"><link rel="alternate" hreflang="ar" href="https://tiftazani.github.io/suluh/ar/"><link rel="alternate" hreflang="zh" href="https://tiftazani.github.io/suluh/zh/"><link rel="alternate" hreflang="ms" href="https://tiftazani.github.io/suluh/ms/"><link rel="alternate" hreflang="tr" href="https://tiftazani.github.io/suluh/tr/"><link rel="alternate" hreflang="ur" href="https://tiftazani.github.io/suluh/ur/"><link rel="alternate" hreflang="es" href="https://tiftazani.github.io/suluh/es/"><link rel="alternate" hreflang="ja" href="https://tiftazani.github.io/suluh/ja/"><link rel="alternate" hreflang="x-default" href="https://tiftazani.github.io/suluh/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Suluh">
+<meta property="og:title" content="Suluh: Al-Quran dan Shalat"><meta property="og:description" content="Suluh menyatukan Al-Quran, hadits, jadwal shalat, kiblat, doa, dan pelajaran Islam dalam satu aplikasi. Sebagian besar isinya tetap bisa dibuka tanpa internet.">
+<meta property="og:image" content="https://tiftazani.github.io/suluh/aset/bagikan.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
+<link rel="preload" href="aset/kufi-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gaya.css">
+<script>try{var t=localStorage.getItem('tema')}catch(x){}document.documentElement.dataset.tema=/^(emerald|blue|sand|slate)-(dark|light)$/.test(t)?t:matchMedia('(prefers-color-scheme:light)').matches?'emerald-light':'emerald-dark'</script>
 </head>
-<body>
-<main id="id" lang="id">
-<header><span class="logo"><img src="ikon.png" alt="" width="44" height="44">Suluh</span><a href="#en" lang="en">English</a></header>
-<section class="hero">
-<h1>Al-Quran, shalat, dan doa dalam satu aplikasi</h1>
-<p>Untuk Android 8 ke atas. Tanpa iklan, tanpa pelacakan, dan sebagian besar isinya berfungsi tanpa internet.</p>
-</section>
-<ul class="screens" tabindex="0" aria-label="Gambar layar Suluh">
-<li><img src="beranda-id.webp" width="540" height="960" alt="Beranda dengan jadwal shalat, kompas kiblat, dan catatan ibadah"></li>
-<li><img src="quran-id.webp" width="540" height="960" alt="Surah Al-Mulk dengan warna tajwid dan terjemahan"></li>
-<li><img src="kiblat-id.webp" width="540" height="960" alt="Kompas kiblat"></li>
-<li><img src="catatan-id.webp" width="540" height="960" alt="Kalender catatan ibadah"></li>
-</ul>
-<section class="parts">
-<div><h2>Al-Quran</h2><ul><li>30 juz dengan warna tajwid</li><li>Terjemahan dan tafsir</li><li>Murottal per ayat</li><li>Target khatam</li></ul></div>
-<div><h2>Shalat</h2><ul><li>Jadwal dan pengingat</li><li>Kompas kiblat</li><li>Kalender Hijriah</li><li>Pencari masjid</li></ul></div>
-<div><h2>Dzikir dan ilmu</h2><ul><li>Dzikir pagi dan petang</li><li>Doa beserta dalilnya</li><li>Hadits</li><li>Iqra jilid 1 sampai 6</li></ul></div>
-<div><h2>Catatan</h2><ul><li>Shalat dan puasa sunnah</li><li>Muhasabah</li><li>Zakat, fidyah, dan waris</li><li>Tasbih</li></ul></div>
-</section>
-<section class="data">
-<h2>Data dan akun Google</h2>
-<div>
-<p>Suluh bisa dipakai tanpa akun. Catatanmu tersimpan di ponselmu, dan tidak ada server milik Suluh.</p>
-<p>Bila kamu memilih masuk dengan Google, Suluh meminta satu izin: menyimpan cadangan di foldernya sendiri di Google Drive milikmu. Dengan begitu catatanmu kembali saat kamu berganti ponsel. Suluh tidak bisa melihat berkas Drive-mu yang lain.</p>
-<p><a href="privasi.html#id">Baca kebijakan privasi</a></p>
-</div>
-</section>
-<footer><a href="privasi.html#id">Kebijakan privasi</a><a href="https://github.com/tiftazani/suluh/issues">Pertanyaan</a></footer>
+<body class="">
+<a class="lewat" href="#isi">Langsung ke isi</a>
+<header class="kepala"><div class="muat">
+<a class="merek" href="#atas"><img src="ikon.png" alt="" width="42" height="42">Suluh</a>
+<nav aria-label="Suluh"><a href="#tema">Tema</a><a href="#fitur">Fitur</a><a href="#video">Video</a><a href="#unduh">Unduh</a></nav>
+<details class="pilih-bahasa"><summary aria-label="Bahasa">Indonesia</summary><ul><li><a href="./" lang="id" hreflang="id" aria-current=page>Indonesia</a></li><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="zh/" lang="zh" hreflang="zh">中文</a></li><li><a href="ms/" lang="ms" hreflang="ms">Melayu</a></li><li><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ur/" lang="ur" hreflang="ur">اردو</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="ja/" lang="ja" hreflang="ja">日本語</a></li></ul></details>
+</div></header>
+<main id="isi">
+<section class="ruang" id="atas"><canvas id="cahaya" aria-hidden="true"></canvas><div class="muat">
+<div><h1>Penerang langkah sehari-hari</h1><p class="antar">Suluh menyatukan Al-Quran, hadits, jadwal shalat, kiblat, doa, dan pelajaran Islam dalam satu aplikasi. Sebagian besar isinya tetap bisa dibuka tanpa internet.</p>
+<div class="aksi"><a class="tombol" href="#unduh">Unduh untuk Android</a><a class="tombol tipis" href="#video">Tonton videonya</a></div></div>
+<div class="lentera"><fieldset class="bintang"><legend class="samar">Pilih tema</legend><svg viewBox="0 0 1000 1000" aria-hidden="true"><polygon points="500.0,0.0 646.5,146.4 853.6,146.4 853.6,353.5 1000.0,500.0 853.6,646.5 853.6,853.6 646.5,853.6 500.0,1000.0 353.5,853.6 146.4,853.6 146.4,646.5 0.0,500.0 146.4,353.5 146.4,146.4 353.5,146.4" stroke-width="3.5"/><polygon points="500.0,38.0 635.3,173.3 826.7,173.3 826.7,364.7 962.0,500.0 826.7,635.3 826.7,826.7 635.3,826.7 500.0,962.0 364.7,826.7 173.3,826.7 173.3,635.3 38.0,500.0 173.3,364.7 173.3,173.3 364.7,173.3" stroke-width="1.5" opacity=".55"/><g opacity=".3"><g stroke-width="1.5"><rect x="270.0" y="270.0" width="460.0" height="460.0"/><path d="M500 174.7L825.3 500L500 825.3L174.7 500Z"/></g><circle cx="500" cy="500" r="325" stroke-width="1.5"/></g></svg><div class="gantung"><i class="rantai"></i><img src="aset/lentera-emerald.webp" width="648" height="1300" alt="" fetchpriority="high"></div><label style="--x:14.64%;--y:85.36%;--a:#10b981;--b:#0b1210"><input type="radio" name="tema" value="emerald-dark"><span class="permata"></span><span class="samar">Green Emerald, Gelap</span></label><label style="--x:85.36%;--y:14.64%;--a:#046c55;--b:#ffffff"><input type="radio" name="tema" value="emerald-light"><span class="permata"></span><span class="samar">Green Emerald, Terang</span></label><label style="--x:14.64%;--y:14.64%;--a:#0ea5a4;--b:#0b1210"><input type="radio" name="tema" value="blue-dark"><span class="permata"></span><span class="samar">Blue Emerald, Gelap</span></label><label style="--x:85.36%;--y:85.36%;--a:#0b6f7d;--b:#ffffff"><input type="radio" name="tema" value="blue-light"><span class="permata"></span><span class="samar">Blue Emerald, Terang</span></label><label style="--x:0.00%;--y:50.00%;--a:#d9b56a;--b:#0b1210"><input type="radio" name="tema" value="sand-dark"><span class="permata"></span><span class="samar">Sand &amp; Gold, Gelap</span></label><label style="--x:100.00%;--y:50.00%;--a:#85601a;--b:#ffffff"><input type="radio" name="tema" value="sand-light"><span class="permata"></span><span class="samar">Sand &amp; Gold, Terang</span></label><label style="--x:50.00%;--y:100.00%;--a:#9db9dd;--b:#0b1210"><input type="radio" name="tema" value="slate-dark"><span class="permata"></span><span class="samar">Midnight Slate, Gelap</span></label><label style="--x:50.00%;--y:0.00%;--a:#3a5578;--b:#ffffff"><input type="radio" name="tema" value="slate-light"><span class="permata"></span><span class="samar">Midnight Slate, Terang</span></label></fieldset>
+<p class="nama-tema" aria-live="polite"></p></div>
+</div></section>
+<section class="tema" id="tema"><div class="muat"><h2>Delapan cahaya dari satu lentera</h2><p class="antar">Empat warna, masing-masing untuk siang dan malam. Pilih salah satu, dan situs ini ikut berganti seperti aplikasinya.</p></div><div class="kipas"><button type="button" aria-label="Green Emerald, Gelap"><div class="hp"><img src="layar/id/beranda-emerald-dark.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Green Emerald, Terang"><div class="hp"><img src="layar/id/beranda-emerald-light.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Blue Emerald, Gelap"><div class="hp"><img src="layar/id/beranda-blue-dark.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Blue Emerald, Terang"><div class="hp"><img src="layar/id/beranda-blue-light.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Sand &amp; Gold, Gelap"><div class="hp"><img src="layar/id/beranda-sand-dark.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Sand &amp; Gold, Terang"><div class="hp"><img src="layar/id/beranda-sand-light.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Midnight Slate, Gelap"><div class="hp"><img src="layar/id/beranda-slate-dark.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button><button type="button" aria-label="Midnight Slate, Terang"><div class="hp"><img src="layar/id/beranda-slate-light.webp" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></button></div></section>
+<section class="hari" id="fitur"><div class="muat"><h2>Satu hari bersama Suluh</h2><div class="isi"><div><article class="babak"><p class="waktu">Subuh</p><h3>Tepat waktu, tepat arah</h3><p class="antar">Jadwal shalat, azan, dan kiblat untuk kotamu.</p><ul><li>13 pilihan suara azan</li><li>Kompas kiblat yang bergetar saat arahnya tepat</li><li>Pencari masjid terdekat</li></ul><div class="hp"><img src="layar/id/shalat-emerald-dark.webp" data-layar="shalat" width="720" height="1560" alt="Tepat waktu, tepat arah" loading="lazy" decoding="async"></div></article><article class="babak"><p class="waktu">Dzuhur</p><h3>Al-Quran yang mudah dibaca</h3><p class="antar">Warna tajwid, terjemahan, tafsir, dan suara untuk setiap ayat.</p><ul><li>Pencarian di seluruh ayat dan terjemahan</li><li>Murottal lima qari, bisa diunduh</li><li>Target khatam harian dan kuis tajwid</li></ul><div class="hp"><img src="layar/id/quran-emerald-dark.webp" data-layar="quran" width="720" height="1560" alt="Al-Quran yang mudah dibaca" loading="lazy" decoding="async"></div></article><article class="babak"><p class="waktu">Ashar</p><h3>Belajar bersama keluarga</h3><p class="antar">130 pelajaran, kisah 25 nabi, parenting, dan Mode Anak.</p><ul><li>Iqra jilid 1 sampai 6 dengan suara</li><li>Fiqih, sirah, dan tahsin</li><li>Target belajar tiap pekan</li></ul><div class="hp"><img src="layar/id/iqra-emerald-dark.webp" data-layar="iqra" width="720" height="1560" alt="Belajar bersama keluarga" loading="lazy" decoding="async"></div></article><article class="babak"><p class="waktu">Maghrib</p><h3>Dzikir dan doa dengan rujukannya</h3><p class="antar">Teks Arab, arti, dan rujukan ada di setiap bacaan.</p><ul><li>Dzikir pagi dan petang</li><li>Doa menurut keadaan hati</li><li>Tasbih yang mencatat riwayat wirid</li></ul><div class="hp"><img src="layar/id/dzikir-emerald-dark.webp" data-layar="dzikir" width="720" height="1560" alt="Dzikir dan doa dengan rujukannya" loading="lazy" decoding="async"></div></article><article class="babak"><p class="waktu">Isya</p><h3>Catatan yang tinggal di ponselmu</h3><p class="antar">Shalat, puasa sunnah, dan muhasabah dalam satu kalender.</p><ul><li>Hutang puasa dengan pengingat sampai lunas</li><li>Hitungan zakat, fidyah, dan waris</li><li>Jadwal Ramadan sebagai PDF atau gambar</li></ul><div class="hp"><img src="layar/id/catatan-emerald-dark.webp" data-layar="catatan" width="720" height="1560" alt="Catatan yang tinggal di ponselmu" loading="lazy" decoding="async"></div></article></div><div class="langit" aria-hidden="true"><svg viewBox="0 0 800 800"><defs><linearGradient id="emas-hijau"><stop stop-color="var(--aksen)"/><stop offset="1" stop-color="#e5c158"/></linearGradient></defs><path class="lintas" d="M70.1 482.3A340 340 0 1 1 729.9 482.3"/><circle cx="70.1" cy="482.3" r="5" fill="var(--garis)"/><circle cx="132.1" cy="190.7" r="5" fill="var(--garis)"/><circle cx="400.0" cy="60.0" r="5" fill="var(--garis)"/><circle cx="667.9" cy="190.7" r="5" fill="var(--garis)"/><circle cx="729.9" cy="482.3" r="5" fill="var(--garis)"/><path class="jalan" d="M70.1 482.3A340 340 0 1 1 729.9 482.3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g class="bola"><circle cx="70.1" cy="482.3" r="22" fill="#e5c158" opacity=".25"/><circle cx="70.1" cy="482.3" r="10" fill="#e5c158"/></g><text x="39" y="496" text-anchor="end" class=kini>Subuh</text><text x="107" y="177" text-anchor="end">Dzuhur</text><text x="400" y="34" text-anchor="middle">Ashar</text><text x="693" y="177" text-anchor="start">Maghrib</text><text x="761" y="496" text-anchor="start">Isya</text></svg><div class="hp"><img src="layar/id/shalat-emerald-dark.webp" data-layar="shalat" width="720" height="1560" alt="" loading="lazy" decoding="async" class=kini><img src="layar/id/quran-emerald-dark.webp" data-layar="quran" width="720" height="1560" alt="" loading="lazy" decoding="async"><img src="layar/id/iqra-emerald-dark.webp" data-layar="iqra" width="720" height="1560" alt="" loading="lazy" decoding="async"><img src="layar/id/dzikir-emerald-dark.webp" data-layar="dzikir" width="720" height="1560" alt="" loading="lazy" decoding="async"><img src="layar/id/catatan-emerald-dark.webp" data-layar="catatan" width="720" height="1560" alt="" loading="lazy" decoding="async"></div></div></div></div></section>
+<section><div class="muat gerbang">
+<div class="pintu anak"><h3>Mode Anak</h3><p>Ayo belajar Islam dengan cerita, doa, dan permainan seru. Keluar dari mode ini harus lewat Gerbang Orang Tua.</p><div class="hp"><img src="layar/id/anak.webp" width="720" height="1560" alt="Mode Anak" loading="lazy"></div></div>
+<div class="pintu"><h3>Belajar Islam dari Nol</h3><p>Bertahap, lengkap dengan dalil Al-Quran dan hadits.</p><div class="hp"><img src="layar/id/muallaf-emerald-dark.webp" data-layar="muallaf" width="720" height="1560" alt="Belajar Islam dari Nol" loading="lazy" decoding="async"></div></div>
+</div></section>
+<section class="alat"><div class="muat"><h2>Semua ada di satu tempat</h2><div class="baris"><h3>Ibadah harian</h3><ul><li><img src="aset/alat/prayer.webp" width="168" height="168" alt="" loading="lazy">Shalat</li><li><img src="aset/alat/qibla.webp" width="168" height="168" alt="" loading="lazy">Kiblat</li><li><img src="aset/alat/dzikir.webp" width="168" height="168" alt="" loading="lazy">Dzikir</li><li><img src="aset/alat/doa.webp" width="168" height="168" alt="" loading="lazy">Doa</li><li><img src="aset/alat/tasbih.webp" width="168" height="168" alt="" loading="lazy">Tasbih</li><li><img src="aset/alat/tracker.webp" width="168" height="168" alt="" loading="lazy">Ibadah</li><li><img src="aset/alat/ramadan.webp" width="168" height="168" alt="" loading="lazy">Ramadan</li></ul></div><div class="baris"><h3>Al-Quran &amp; ilmu</h3><ul><li><img src="aset/alat/quran.webp" width="168" height="168" alt="" loading="lazy">Al-Quran</li><li><img src="aset/alat/tajweed.webp" width="168" height="168" alt="" loading="lazy">Tajwid</li><li><img src="aset/alat/translation.webp" width="168" height="168" alt="" loading="lazy">Terjemah</li><li><img src="aset/alat/hadith.webp" width="168" height="168" alt="" loading="lazy">Hadits</li><li><img src="aset/alat/kajian.webp" width="168" height="168" alt="" loading="lazy">Kajian</li><li><img src="aset/alat/discover.webp" width="168" height="168" alt="" loading="lazy">Jelajah</li><li><img src="aset/alat/hub.webp" width="168" height="168" alt="" loading="lazy">Pusat Ilmu</li><li><img src="aset/alat/bookmark.webp" width="168" height="168" alt="" loading="lazy">Markah</li></ul></div><div class="baris"><h3>Belajar &amp; keluarga</h3><ul><li><img src="aset/alat/iqra.webp" width="168" height="168" alt="" loading="lazy">Iqra</li><li><img src="aset/alat/path.webp" width="168" height="168" alt="" loading="lazy">Program Belajar</li><li><img src="aset/alat/muallaf.webp" width="168" height="168" alt="" loading="lazy">Muallaf</li><li><img src="aset/alat/prophets.webp" width="168" height="168" alt="" loading="lazy">Kisah Nabi</li><li><img src="aset/alat/history.webp" width="168" height="168" alt="" loading="lazy">Sirah &amp; Sejarah</li><li><img src="aset/alat/parenting.webp" width="168" height="168" alt="" loading="lazy">Parenting Islami</li><li><img src="aset/alat/kids.webp" width="168" height="168" alt="" loading="lazy">Mode Anak</li></ul></div><div class="baris"><h3>Panduan &amp; muamalah</h3><ul><li><img src="aset/alat/fiqih.webp" width="168" height="168" alt="" loading="lazy">Fiqih Praktis</li><li><img src="aset/alat/heart.webp" width="168" height="168" alt="" loading="lazy">Ruang Hati</li><li><img src="aset/alat/advice.webp" width="168" height="168" alt="" loading="lazy">Nasihat hari ini</li><li><img src="aset/alat/adab.webp" width="168" height="168" alt="" loading="lazy">Adab Islam</li><li><img src="aset/alat/calendar.webp" width="168" height="168" alt="" loading="lazy">Kalender</li><li><img src="aset/alat/qadha.webp" width="168" height="168" alt="" loading="lazy">Hutang puasa</li><li><img src="aset/alat/zakat.webp" width="168" height="168" alt="" loading="lazy">Zakat</li><li><img src="aset/alat/inherit.webp" width="168" height="168" alt="" loading="lazy">Waris</li><li><img src="aset/alat/manasik.webp" width="168" height="168" alt="" loading="lazy">Manasik</li><li><img src="aset/alat/mosque.webp" width="168" height="168" alt="" loading="lazy">Masjid</li></ul></div></div></section>
+<section class="film" id="video"><div class="muat"><div class="atas"><div><h2>Tur aplikasinya</h2><p class="antar">Direkam langsung dari aplikasinya, dengan narasi dan takarir.</p></div><div class="pilih-film"><button type="button" data-film="id" data-nama="Indonesia" lang="id" aria-pressed="true">Indonesia<span>3:28</span></button><button type="button" data-film="en" data-nama="English" lang="en" aria-pressed="false">English<span>3:13</span></button></div></div>
+<video controls playsinline preload="none" poster="video/sampul-id.webp" src="video/tur-id.mp4" width="1920" height="1080" aria-label="Tur aplikasinya"><track kind="captions" src="video/tur-id.vtt" srclang="id" label="Indonesia"></video></div></section>
+<section class="bahasa"><div class="muat isi"><div><h2>Sembilan bahasa</h2><p class="antar">Tujuh di antaranya masih berlabel uji coba sampai diperiksa penutur asli.</p><ul><li><a href="./" lang="id" hreflang="id" class=kini aria-current=page>Indonesia</a></li><li><a href="en/" lang="en" hreflang="en">English</a></li><li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="zh/" lang="zh" hreflang="zh">中文</a></li><li><a href="ms/" lang="ms" hreflang="ms">Melayu</a></li><li><a href="tr/" lang="tr" hreflang="tr">Türkçe</a></li><li><a href="ur/" lang="ur" hreflang="ur">اردو</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="ja/" lang="ja" hreflang="ja">日本語</a></li></ul></div><div class="hp"><img src="layar/id/beranda-emerald-dark.webp" data-layar="beranda" width="720" height="1560" alt="" loading="lazy" decoding="async" data-bhs="id"></div></div></section>
+<section class="nama"><div class="muat isi"><div class="besar"><h2>Kenapa bernama Suluh</h2><p>Suluh berarti obor, benda yang dibawa orang untuk menerangi jalan saat gelap. Dari kata yang sama lahir “penyuluh”, orang yang memberi penerangan.</p><p>Suluh tidak menggantikan perjalanan. Ia hanya membuat langkah berikutnya terlihat. Seperti itulah aplikasi ini ingin menemani kamu belajar dan beribadah, sedikit demi sedikit, setiap hari.</p></div>
+<div class="kecil"><div><h3>Cahayanya bukan dari kami</h3><p>Allah menyebut Al-Quran sebagai cahaya yang terang benderang, dan Nabi Muhammad ﷺ sebagai cahaya yang menerangi. Aplikasi ini hanya berusaha mendekatkan kamu kepada keduanya.</p></div><div><h3>Arti logonya</h3><p>Lentera melambangkan ilmu yang dijaga agar tidak padam. Bintang segi delapan di belakangnya diambil dari Rub el Hizb, tanda pembagian bacaan di dalam mushaf.</p></div><div><h3>Yang kami jaga</h3><ul><li>Ayat, hadits, dan terjemahannya ditampilkan apa adanya.</li><li>Tidak ada iklan atau pelacakan, dan akun tidak wajib.</li><li>Catatan ibadahmu tetap di ponselmu, kecuali kamu sendiri yang mencadangkannya.</li><li>Pelajaran yang kami susun belum ditinjau ahli agama. Untuk keputusan penting, tanyakan kepada guru atau ulama.</li></ul></div></div></div></section>
+<section class="unduh" id="unduh"><div class="muat isi"><div><h2>Unduh Suluh</h2><p class="antar">Android 8 ke atas, gratis, tanpa iklan.</p>
+<p class="segera">Versi untuk umum sedang disiapkan. Tombol unduhnya muncul di sini begitu siap.</p><div class="aksi"><a class="tombol" data-unduh hidden href="#unduh">Unduh untuk Android</a></div></div>
+<div><div class="hitung" hidden><span class="angka"></span><p>kali diunduh</p><table><thead><tr><th scope="col">Versi</th><th scope="col">Tanggal</th><th scope="col">Ukuran</th><th scope="col">Unduhan</th></tr></thead><tbody></tbody></table><div class="tren" hidden><h3>Unduhan per hari</h3><ol></ol><div><span></span><span></span></div></div><small>GitHub hanya menghitung berapa kali berkasnya diunduh. Siapa yang mengunduh tidak tercatat di sini.</small></div>
+<div class="cara"><h3>Cara memasang</h3><ol><li>Buka berkas APK yang sudah terunduh.</li><li>Izinkan peramban memasang aplikasi saat Android memintanya.</li><li>Tekan Pasang, lalu buka Suluh.</li></ol></div></div></div></section>
 </main>
-
-<main id="en" lang="en">
-<header><span class="logo"><img src="ikon.png" alt="" width="44" height="44">Suluh</span><a href="#id" lang="id">Bahasa Indonesia</a></header>
-<section class="hero">
-<h1>The Quran, prayer times, and duas in one app</h1>
-<p>For Android 8 and later. No ads, no tracking, and most of it works without the internet.</p>
-</section>
-<ul class="screens" tabindex="0" aria-label="Suluh screenshots">
-<li><img src="beranda-en.webp" width="540" height="960" loading="lazy" alt="Home with prayer times, the qibla compass, and the worship log"></li>
-<li><img src="quran-en.webp" width="540" height="960" loading="lazy" alt="Surah Al-Mulk with tajweed colours and a translation"></li>
-<li><img src="kiblat-en.webp" width="540" height="960" loading="lazy" alt="Qibla compass"></li>
-<li><img src="catatan-en.webp" width="540" height="960" loading="lazy" alt="Worship log calendar"></li>
-</ul>
-<section class="parts">
-<div><h2>Quran</h2><ul><li>Full text with tajweed colours</li><li>Translations and tafsir</li><li>Verse-by-verse recitation</li><li>Completion plan</li></ul></div>
-<div><h2>Prayer</h2><ul><li>Prayer times and reminders</li><li>Qibla compass</li><li>Hijri calendar</li><li>Mosque finder</li></ul></div>
-<div><h2>Dhikr and learning</h2><ul><li>Morning and evening dhikr</li><li>Duas with their evidence</li><li>Hadith</li><li>Reading lessons 1 to 6</li></ul></div>
-<div><h2>Log</h2><ul><li>Prayers and voluntary fasts</li><li>Reflections</li><li>Zakat, fidyah, and inheritance</li><li>Tasbih</li></ul></div>
-</section>
-<section class="data">
-<h2>Your data and Google account</h2>
-<div>
-<p>Suluh works without an account. Your records stay on your phone, and there is no Suluh server.</p>
-<p>If you choose to sign in with Google, Suluh asks for one permission: to keep a backup in its own folder in your Google Drive. That is how your records come back when you change phones. Suluh cannot see your other Drive files.</p>
-<p><a href="privasi.html#en">Read the privacy policy</a></p>
-</div>
-</section>
-<footer><a href="privasi.html#en">Privacy policy</a><a href="https://github.com/tiftazani/suluh/issues">Questions</a></footer>
-</main>
+<footer class="kaki"><div class="muat"><a class="merek" href="#atas"><img src="ikon.png" alt="" width="42" height="42" loading="lazy">Suluh</a><a href="privasi.html">Kebijakan privasi</a><a href="https://github.com/tiftazani/suluh/issues">Pertanyaan</a><a href="https://trakteer.id/lyovivo">Donasi</a></div></footer>
+<script type="application/json" id="data">{"akar": "", "bahasa": "id", "tema": {"emerald-dark": ["Green Emerald", "Gelap"], "emerald-light": ["Green Emerald", "Terang"], "blue-dark": ["Blue Emerald", "Gelap"], "blue-light": ["Blue Emerald", "Terang"], "sand-dark": ["Sand & Gold", "Gelap"], "sand-light": ["Sand & Gold", "Terang"], "slate-dark": ["Midnight Slate", "Gelap"], "slate-light": ["Midnight Slate", "Terang"]}}</script>
+<script type="module" src="lentera.js"></script>
 </body>
 </html>
