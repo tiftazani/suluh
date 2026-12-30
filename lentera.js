@@ -139,11 +139,10 @@ $$('.pilih-film button').forEach(b => b.addEventListener('click', () => {
 /* ---- Unduhan: unduhan.json disegarkan dari GitHub Releases oleh alur/unduhan.yml ---- */
 (async () => {
   if (!$('#unduh')) return;
-  const J = await fetch(D.akar + 'unduhan.json').then(r => r.json()).catch(() => null);
+  const J = await fetch(D.akar + 'unduhan.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null);
   if (!J?.rilis.length) return;
   const b = D.bahasa, R = J.rilis, angka = new Intl.NumberFormat(b), hari = (t, o) => new Intl.DateTimeFormat(b, o).format(new Date(t));
-  $$('[data-unduh]').forEach(a => { a.href = R[0].berkas; a.hidden = false; });
-  $('.segera').hidden = true; $('.hitung').hidden = false;
+  $('.hitung').hidden = false;
   $('.angka').textContent = angka.format(R.reduce((s, r) => s + r.unduhan, 0));
   $('.hitung tbody').replaceChildren(...R.slice(0, 6).map(r => { const tr = document.createElement('tr'); for (const x of [r.versi, hari(r.tanggal, { dateStyle: 'medium' }), angka.format(Math.round(r.ukuran / 1e5) / 10) + ' MB', angka.format(r.unduhan)]) tr.insertCell().textContent = x; return tr; }));
   // Yang tercatat tiap hari adalah jumlah total, jadi unduhan sehari sama dengan selisihnya dari catatan sebelumnya.

@@ -176,7 +176,6 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 /* Unduh */
 .unduh .isi{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem clamp(2rem,7vw,7rem);padding-block:clamp(5rem,10vw,9rem)}
 .unduh .antar{margin-top:1.1rem}
-.unduh .segera{margin-top:2rem;padding:1.25rem 1.5rem;border-radius:1rem;background:color-mix(in srgb,var(--aksen) 12%,transparent);max-width:32rem}
 .unduh ol{counter-reset:n;margin-top:1.1rem;display:grid;gap:.9rem}
 .unduh ol li{counter-increment:n;display:grid;grid-template-columns:2.2rem 1fr}
 .unduh ol li::before{content:counter(n);font:500 1.35rem/1.25 var(--judul);color:var(--emas)}
