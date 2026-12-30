@@ -136,14 +136,24 @@ $$('.pilih-film button').forEach(b => b.addEventListener('click', () => {
   const t = $('track', film); t.src = `${D.akar}video/tur-${l}.vtt`; t.srclang = l; t.label = b.dataset.nama; film.play();
 }));
 
-/* ---- Unduhan: unduhan.json disegarkan dari GitHub Releases oleh alur/unduhan.yml ---- */
+/* ---- Unduhan: jumlahnya langsung dari GitHub. unduhan.json, yang ditulis berkala oleh alur/unduhan.yml, berisi catatan harian dan menjadi cadangan ---- */
 (async () => {
   if (!$('#unduh')) return;
-  const J = await fetch(D.akar + 'unduhan.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null);
+  const ambil = (url, o) => fetch(url, o).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [J, G] = await Promise.all([
+    ambil(D.akar + 'unduhan.json', { cache: 'no-cache' }),
+    ambil('https://api.github.com/repos/tiftazani/suluh/releases', { signal: AbortSignal.timeout(5000) }),
+  ]);
   if (!J?.rilis.length) return;
+  for (const g of G ?? []) {
+    const r = J.rilis.find(r => 'v' + r.versi === g.tag_name);
+    if (r) r.unduhan = Math.max(r.unduhan, g.assets.filter(a => a.name.endsWith('.apk')).reduce((s, a) => s + a.download_count, 0));
+  }
+  const total = J.rilis.reduce((s, r) => s + r.unduhan, 0);
+  J.harian[new Date().toISOString().slice(0, 10)] = total;
   const b = D.bahasa, R = J.rilis, angka = new Intl.NumberFormat(b), hari = (t, o) => new Intl.DateTimeFormat(b, o).format(new Date(t));
   $('.hitung').hidden = false;
-  $('.angka').textContent = angka.format(R.reduce((s, r) => s + r.unduhan, 0));
+  $('.angka').textContent = angka.format(total);
   $('.hitung tbody').replaceChildren(...R.slice(0, 6).map(r => { const tr = document.createElement('tr'); for (const x of [r.versi, hari(r.tanggal, { dateStyle: 'medium' }), angka.format(Math.round(r.ukuran / 1e5) / 10) + ' MB', angka.format(r.unduhan)]) tr.insertCell().textContent = x; return tr; }));
   // Yang tercatat tiap hari adalah jumlah total, jadi unduhan sehari sama dengan selisihnya dari catatan sebelumnya.
   const H = Object.entries(J.harian).sort().slice(-31), N = H.slice(1).map(([t, n], i) => [t, Math.max(0, n - H[i][1])]);
