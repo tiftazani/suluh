@@ -128,6 +128,35 @@ $$('.bahasa li a').forEach(a => ['pointerenter', 'focus'].forEach(k => a.addEven
   layarBahasa.dataset.bhs = a.lang; layarBahasa.src = alamat(layarBahasa, akar.dataset.tema);
 })));
 
+/* ---- Gerakan ibadah: videonya mengikuti tema; langkah yang sedang diperagakan disorot dan bisa ditekan ---- */
+const peraga = $('.peraga video');
+if (peraga) {
+  const tombol = $('.putar'), pilih = $$('.gerak .pilih button');
+  let g = 'prayer', mau = !tenang, tampak = false, kini = null;
+  const sorot = () => {
+    const x = $$(`.gerak ol[data-gerak=${g}] button`).findLast(b => peraga.currentTime >= b.dataset.mulai - .05);
+    if (!x || x === kini) return;
+    kini?.classList.remove('kini'); x.classList.add('kini'); $('.isi-langkah').textContent = x.dataset.isi; kini = x;
+  };
+  const atur = () => { if (mau && tampak) peraga.play().catch(() => {}); else peraga.pause(); };
+  const muat = detik => {
+    peraga.preload = 'auto'; peraga.src = `${D.akar}video/gerak/${g}-${akar.dataset.tema}.mp4`;
+    peraga.addEventListener('loadedmetadata', () => { peraga.currentTime = detik; sorot(); }, { once: true });
+    atur();
+  };
+  pilih.forEach(b => b.addEventListener('click', () => {
+    g = b.dataset.gerak; pilih.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.gerak ol').forEach(o => { o.hidden = o.dataset.gerak !== g; });
+    $('.mazhab').hidden = g !== 'prayer'; peraga.setAttribute('aria-label', b.textContent); muat(0);
+  }));
+  $$('.gerak li button').forEach(b => b.addEventListener('click', () => { peraga.currentTime = +b.dataset.mulai; sorot(); }));
+  tombol.addEventListener('click', () => { mau = peraga.paused; atur(); });
+  for (const k of ['play', 'pause']) peraga.addEventListener(k, () => { const p = !peraga.paused; tombol.classList.toggle('jalan', p); tombol.setAttribute('aria-label', p ? tombol.dataset.jeda : tombol.dataset.putar); });
+  peraga.addEventListener('timeupdate', sorot);
+  addEventListener('temaganti', () => { if (peraga.src) muat(peraga.currentTime); });
+  new IntersectionObserver(([e]) => { tampak = e.isIntersecting; if (tampak && !peraga.src) muat(0); else atur(); }).observe(peraga);
+}
+
 /* ---- Video ---- */
 const film = $('.film video');
 $$('.pilih-film button').forEach(b => b.addEventListener('click', () => {

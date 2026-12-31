@@ -133,6 +133,31 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .pintu.anak h3{color:#1e4e86}
 .pintu.anak .hp{background:linear-gradient(145deg,#fff,#cfd8ea 40%,#fff)}
 
+/* Gerakan ibadah: latar videonya sama dengan --bg, jadi orangnya seperti berdiri di halaman. Mode campur menutup selisih warna video tiap peramban. */
+.gerak{padding-block:0 clamp(5rem,10vw,9rem)}
+.gerak .antar{margin-top:1.1rem}
+.gerak .pilih{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.25rem}
+.gerak .pilih button{min-height:2.9rem;padding:.4rem 1.25rem;border-radius:99px;box-shadow:inset 0 0 0 1px var(--garis)}
+.gerak .pilih [aria-pressed=true]{background:var(--aksen);color:var(--di-aksen);font-weight:600;box-shadow:none}
+.gerak .isi{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.5rem clamp(1.5rem,4vw,4rem);margin-top:1.5rem}
+.peraga{position:relative;align-self:center;justify-self:center;width:min(100%,82svh)}
+.peraga video{--sisi:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);width:100%;height:auto;aspect-ratio:880/680;-webkit-mask:var(--sisi);-webkit-mask-composite:source-in;mask:var(--sisi);mask-composite:intersect;mix-blend-mode:lighten}
+[data-tema$=light] .peraga video{mix-blend-mode:darken}
+.putar{position:absolute;inset-inline-end:1rem;bottom:1rem;width:3.25rem;height:3.25rem;border-radius:50%;background:var(--bidang);box-shadow:inset 0 0 0 1px var(--garis);display:grid;place-items:center}
+.putar::before{content:"";width:1rem;height:1.1rem;background:var(--tinta);clip-path:polygon(12% 0,100% 50%,12% 100%)}
+.putar.jalan::before{clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
+.gerak ol{counter-reset:n;display:grid;align-content:center;height:100%}
+.gerak li{counter-increment:n}
+.gerak li button{display:grid;grid-template-columns:2.4rem 1fr;align-items:center;width:100%;min-height:2.6rem;padding:.2rem .5rem;text-align:start;line-height:1.3;color:var(--redup);transition:color .25s}
+.gerak li button::before{content:counter(n);font:500 1.05rem/1 var(--judul)}
+.gerak li button:is(:hover,.kini){color:var(--tinta)}
+.gerak li button.kini{font-weight:600}
+.gerak li button.kini::before{color:var(--emas)}
+.terang{grid-column:1/-1;max-width:44rem}
+.isi-langkah{font-size:1.25rem;line-height:1.5;min-height:3em;text-wrap:pretty}
+:is(:lang(ar),:lang(ur)) .isi-langkah{line-height:1.8}
+.mazhab{color:var(--redup);margin-top:.75rem}
+
 /* Alat */
 .alat{padding-block:0 clamp(5rem,10vw,9rem)}
 .alat .baris{display:grid;grid-template-columns:minmax(12rem,1fr) 3.4fr;gap:1.5rem 2rem;padding-top:clamp(2.5rem,5vw,4.5rem)}
@@ -193,7 +218,6 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .unduh .tren li::before{content:none}
 .tren div{display:flex;justify-content:space-between;direction:ltr;color:var(--redup);font-size:.9375rem;border-top:1px solid var(--garis);padding-top:.4rem}
 .hitung:not([hidden])+.cara{margin-top:3.5rem}
-.unduh small{display:block;color:var(--redup);font-size:.9375rem;margin-top:1.25rem;max-width:30rem}
 [hidden]{display:none!important}
 
 .kaki{border-top:1px solid var(--garis)}
@@ -217,6 +241,12 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
  .babak .hp{display:block;--w:min(17rem,68vw);margin:2.25rem auto 0}
  .gerbang{grid-template-columns:1fr}
  .pintu{height:50rem}
+ .gerak .isi{grid-template-columns:1fr}
+ .terang{order:1}
+ .isi-langkah{font-size:1.125rem;min-height:4.5em}
+ .putar{width:2.75rem;height:2.75rem;bottom:0;inset-inline-end:0}
+ .langkah{order:2}
+ .gerak ol{height:auto;grid-template-columns:1fr 1fr;column-gap:.5rem}
  .alat .baris{grid-template-columns:1fr}
  .bahasa .isi,.nama .isi,.unduh .isi{grid-template-columns:1fr}
 }
