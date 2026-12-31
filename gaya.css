@@ -88,13 +88,13 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .nama-tema span{color:var(--redup)}
 
 /* Kipas delapan ponsel */
-.hp{position:relative;border-radius:calc(var(--w)*.135);padding:calc(var(--w)*.028);background:linear-gradient(145deg,#4a4d52,#17191c 30%,#0c0d0f 70%,#3a3d42);box-shadow:0 2.5rem 4rem -1.5rem #000a;width:var(--w)}
-.hp img{width:100%;height:auto;aspect-ratio:720/1560;border-radius:calc(var(--w)*.11);background:var(--bidang)}
+.hp{position:relative;border-radius:calc(var(--w)*.1);padding:calc(var(--w)*.028);background:linear-gradient(145deg,#4a4d52,#17191c 30%,#0c0d0f 70%,#3a3d42);box-shadow:0 2.5rem 4rem -1.5rem #000a;width:var(--w)}
+.hp img{width:100%;height:auto;aspect-ratio:720/1560;border-radius:calc(var(--w)*.075);background:var(--bidang)}
 .tema{padding-block:clamp(4rem,9vw,8rem) 0;overflow:clip}
 .tema .muat{text-align:center}
 .tema .antar{margin:1.4rem auto 0}
 .kipas{--w:clamp(13.5rem,19vw,17.5rem);position:relative;height:calc(var(--w)*2.45);margin-top:2rem;padding-top:1.5rem;-webkit-mask:linear-gradient(#000 74%,transparent 98%);mask:linear-gradient(#000 74%,transparent 98%)}
-.kipas button{position:absolute;left:50%;top:1.5rem;padding:0;border-radius:calc(var(--w)*.135);translate:-50% 0;transform-origin:50% 320%;transform:rotate(calc(var(--o)*6.6deg)) scale(calc(1 - var(--j)*.03));z-index:calc(9 - var(--j));transition:transform .9s cubic-bezier(.3,.9,.25,1),opacity .6s}
+.kipas button{position:absolute;left:50%;top:1.5rem;padding:0;border-radius:calc(var(--w)*.1);translate:-50% 0;transform-origin:50% 320%;transform:rotate(calc(var(--o)*6.6deg)) scale(calc(1 - var(--j)*.03));z-index:calc(9 - var(--j));transition:transform .9s cubic-bezier(.3,.9,.25,1),opacity .6s}
 .kipas button[data-jauh]{opacity:0;pointer-events:none}
 @media(hover:hover){.kipas button:not([aria-pressed=true]):hover{transform:rotate(calc(var(--o)*6.6deg)) scale(calc(1 - var(--j)*.03)) translateY(-1rem)}}
 
@@ -112,7 +112,7 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .babak li::before{content:"";position:absolute;inset-inline-start:.15rem;top:.62em;width:.5rem;aspect-ratio:1;rotate:45deg;border:1.5px solid var(--emas)}
 .babak .hp{display:none}
 .langit{position:sticky;top:0;height:100svh;display:grid;place-items:center}
-.langit svg{position:absolute;width:min(50rem,53vw,90svh);max-width:none;height:auto;overflow:visible}
+.langit svg{position:absolute;width:min(46rem,50vw,90svh);max-width:none;height:auto;overflow:visible}
 .langit .lintas{fill:none;stroke:var(--garis);stroke-width:3}
 .langit .jalan{fill:none;stroke:url(#emas-hijau);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.3,.9,.25,1)}
 .langit text{fill:var(--redup);font:500 19px var(--judul);transition:fill .4s}
