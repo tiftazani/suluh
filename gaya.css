@@ -230,6 +230,29 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .surat p{margin-top:.8rem;color:color-mix(in srgb,var(--tinta) 86%,var(--bg));overflow-wrap:anywhere}
 
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* ---- Uji tertutup di Google Play ---- */
+.ajak{margin-top:1.4rem}.ajak a{display:inline-block;padding:.6rem 0;color:var(--pijar)}
+.uji .isi{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,7vw,7rem);align-items:start;padding-block:clamp(4.5rem,8vw,7.5rem)}
+.uji h2{margin-top:1.75rem}.uji .antar{margin-top:1.1rem}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.1rem}
+.play img{box-sizing:content-box;padding:.8rem 1.1rem;background:#fff;border-radius:.9rem;width:150px;height:auto}
+.play span{display:flex;align-items:center;gap:.65rem}
+.play span::before{content:"";width:.55rem;aspect-ratio:1;rotate:45deg;background:var(--emas)}
+.daftar label{font-weight:600}
+.isian{display:flex;gap:.6rem;margin-top:.8rem}
+.isian input{flex:1;min-width:0;min-height:3.5rem;padding:.7rem 1.4rem;font:inherit;color:var(--tinta);background:var(--bidang);border:1px solid color-mix(in srgb,var(--tinta) 45%,transparent);border-radius:99px}
+[dir=rtl] .isian input{text-align:right}
+.isian input::placeholder{color:var(--redup);opacity:1}
+.isian input[aria-invalid]{border-color:var(--emas)}
+.isian input:focus-visible{border-radius:99px}
+.daftar[aria-busy=true] .tombol{opacity:.6}
+.salah span{display:block;margin-top:.8rem;color:var(--emas)}.salah span[hidden]{display:none}
+.catatan{margin-top:.9rem;color:var(--redup);font-size:1rem}
+.masuk h3{font-size:1.9rem;color:var(--pijar)}.masuk p{margin-top:.8rem;overflow-wrap:anywhere}.masuk:focus{outline:0}
+.uji ol{counter-reset:n;margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--garis);display:grid;gap:.9rem}
+.uji ol li{counter-increment:n;display:grid;grid-template-columns:2.2rem 1fr}
+.uji ol li::before{content:counter(n);font:500 1.35rem/1.25 var(--judul);color:var(--emas)}
+
 @media(max-width:60rem){
  .kepala nav{display:none}
  .ruang>.muat{grid-template-columns:1fr;padding-block:5.5rem 3rem;gap:2.5rem;text-align:start}
@@ -248,7 +271,7 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
  .langkah{order:2}
  .gerak ol{height:auto;grid-template-columns:1fr 1fr;column-gap:.5rem}
  .alat .baris{grid-template-columns:1fr}
- .bahasa .isi,.nama .isi,.unduh .isi{grid-template-columns:1fr}
+ .uji .isi,.bahasa .isi,.nama .isi,.unduh .isi{grid-template-columns:1fr}
 }
-@media(max-width:32rem){.alat ul{grid-template-columns:repeat(3,1fr);gap:1.6rem .5rem}.alat li img{width:4.4rem;height:4.4rem}.aksi .tombol{flex:1 1 100%}.pilih-film button{padding-inline:.9rem}}
+@media(max-width:32rem){.alat ul{grid-template-columns:repeat(3,1fr);gap:1.6rem .5rem}.alat li img{width:4.4rem;height:4.4rem}.aksi .tombol{flex:1 1 100%}.isian{flex-direction:column;gap:.9rem}.pilih-film button{padding-inline:.9rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}

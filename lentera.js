@@ -157,6 +157,25 @@ if (peraga) {
   new IntersectionObserver(([e]) => { tampak = e.isIntersecting; if (tampak && !peraga.src) muat(0); else atur(); }).observe(peraga);
 }
 
+/* ---- Daftar jadi tester: alamatnya masuk ke Google Sheets, undangannya dikirim dari sana ---- */
+const daftar = $('.daftar');
+if (daftar) {
+  const surel = daftar.elements.surel, [salah, gagal] = $$('.salah span', daftar), masuk = $('.masuk');
+  const bersih = () => { salah.hidden = gagal.hidden = true; surel.removeAttribute('aria-invalid'); };
+  surel.addEventListener('input', bersih);
+  daftar.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (daftar.ariaBusy === 'true') return;
+    bersih();
+    if (!surel.checkValidity() || !/\.[a-z]{2,}$/i.test(surel.value.trim())) { salah.hidden = false; surel.setAttribute('aria-invalid', 'true'); surel.focus(); return; }
+    daftar.ariaBusy = 'true';
+    const ok = await fetch(daftar.action, { method: 'POST', body: new URLSearchParams(new FormData(daftar)) }).then(r => r.json()).then(r => r.ok).catch(() => false);
+    daftar.ariaBusy = 'false';
+    if (!ok) { gagal.hidden = false; return; }
+    $('b', masuk).textContent = surel.value.trim(); daftar.hidden = true; masuk.hidden = false; masuk.focus();
+  });
+}
+
 /* ---- Video ---- */
 const film = $('.film video');
 $$('.pilih-film button').forEach(b => b.addEventListener('click', () => {
