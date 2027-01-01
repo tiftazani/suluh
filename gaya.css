@@ -166,6 +166,26 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
 .alat li{display:grid;justify-items:center;gap:.7rem;text-align:center;line-height:1.35;font-size:.9875rem}
 .alat li img{width:5.25rem;height:5.25rem;object-fit:contain;filter:drop-shadow(0 .8rem .9rem #0004)}
 
+/* Tablet: mendatar dan tegak berjajar sama tinggi, tidak bertumpuk supaya ayatnya tidak tertutup */
+.tablet{padding-block:0 clamp(5rem,10vw,9rem)}
+.tablet .antar{margin-top:1.1rem}
+.meja{display:grid;grid-template-columns:2.49fr 1fr;align-items:start;gap:clamp(1rem,2.5vw,2.25rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.tab{padding:clamp(.45rem,1.1vw,.95rem);border-radius:clamp(.9rem,2.2vw,1.9rem);background:linear-gradient(145deg,#4a4d52,#17191c 30%,#0c0d0f 70%,#3a3d42);box-shadow:0 2.5rem 4rem -1.5rem #000a}
+.tab img{width:100%;height:auto;border-radius:clamp(.5rem,1.2vw,1rem);background:var(--bidang)}
+
+/* Widget: ukurannya sebanding dengan petaknya di layar utama */
+.widget{padding-block:0 clamp(3rem,7vw,6rem)}
+.widget .antar{margin-top:1.1rem}
+.papan{columns:3 19rem;column-gap:clamp(1.25rem,2.5vw,2.25rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.papan>*{break-inside:avoid;margin-bottom:1.75rem}
+.sebaris{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.widget figure img{width:100%;height:auto}
+.widget figcaption{display:flex;justify-content:space-between;gap:.75rem;margin-top:.6rem;padding-inline:.35rem;line-height:1.35;font-size:.9875rem}
+.widget figcaption bdi{color:var(--redup);font-variant-numeric:tabular-nums}
+.gaya{margin-top:clamp(1.5rem,4vw,3rem);padding:clamp(1.5rem,4vw,3.5rem);border-radius:clamp(1.25rem,3vw,2.5rem);background:radial-gradient(50rem 30rem at 85% 0,#40786c,transparent 70%),radial-gradient(50rem 34rem at 0 0,#0e4a6e,transparent 75%),linear-gradient(100deg,#143e34,#0c1830);color:#f3f7f5}
+.gaya>div{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(1rem,2.5vw,2.25rem);margin-top:1.75rem}
+.gaya figcaption{justify-content:center;text-align:center}
+
 /* Video */
 .film{position:relative;padding-block:clamp(4rem,9vw,8rem);background:linear-gradient(transparent,color-mix(in srgb,var(--dalam) 55%,var(--bg)) 45%,transparent)}
 .film .atas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 3rem;margin-bottom:2.5rem}
@@ -269,9 +289,17 @@ input:focus-visible+.permata{outline:3px solid var(--tinta);outline-offset:6px}
  .isi-langkah{font-size:1.125rem;min-height:4.5em}
  .putar{width:2.75rem;height:2.75rem;bottom:0;inset-inline-end:0}
  .langkah{order:2}
- .gerak ol{height:auto;grid-template-columns:1fr 1fr;column-gap:.5rem}
+ .gerak ol{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.5rem;hyphens:auto}
  .alat .baris{grid-template-columns:1fr}
  .uji .isi,.bahasa .isi,.nama .isi,.unduh .isi{grid-template-columns:1fr}
+ .papan{columns:2 17rem}
+}
+@media(max-width:44rem){
+ .meja{grid-template-columns:1fr;gap:1.5rem}
+ .tab.quran{width:72%;justify-self:end}
+ .gaya>div{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*clamp(1.5rem,4vw,3.5rem));padding-inline:clamp(1.5rem,4vw,3.5rem);scroll-padding:1.5rem}
+ .gaya figure{flex:0 0 9.5rem;scroll-snap-align:start}
 }
 @media(max-width:32rem){.alat ul{grid-template-columns:repeat(3,1fr);gap:1.6rem .5rem}.alat li img{width:4.4rem;height:4.4rem}.aksi .tombol{flex:1 1 100%}.isian{flex-direction:column;gap:.9rem}.pilih-film button{padding-inline:.9rem}}
+@media(max-width:22rem){.pilih-film button{padding-inline:.5rem}.pilih-film button span{margin-inline-start:.25rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
