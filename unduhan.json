@@ -1,6 +1,13 @@
 {
  "rilis": [
   {
+   "versi": "0.10.1",
+   "tanggal": "2027-01-02T01:17:09Z",
+   "berkas": "https://github.com/tiftazani/suluh/releases/download/v0.10.1/Suluh-v0.10.1.apk",
+   "ukuran": 53162513,
+   "unduhan": 0
+  },
+  {
    "versi": "0.10.0",
    "tanggal": "2027-01-01T22:06:57Z",
    "berkas": "https://github.com/tiftazani/suluh/releases/download/v0.10.0/Suluh-v0.10.0.apk",
